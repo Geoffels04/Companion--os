@@ -1,0 +1,11 @@
+{
+  "name": "companion-os",
+  "version": "0.1.0",
+  "description": "AI companions backed by long-lived local Claude Code sessions — your model, your account, your machine.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "license": "MIT"
+}

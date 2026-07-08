@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Companion OS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside id="rail">
+    <header>
+      <h1>Companion&nbsp;OS</h1>
+      <button id="new-companion" title="New companion">+</button>
+    </header>
+    <ul id="companion-list"></ul>
+    <footer id="engine-status">locating claude…</footer>
+  </aside>
+
+  <main id="chat">
+    <div id="empty-state">
+      <div class="glyph">◐</div>
+      <p>Create a companion to start talking.</p>
+      <p class="sub">Each companion is a long-lived Claude Code session running locally on your machine.</p>
+    </div>
+
+    <header id="chat-header" hidden>
+      <div class="avatar" id="chat-avatar"></div>
+      <div class="titles">
+        <div id="chat-name"></div>
+        <div id="chat-status" class="sub"></div>
+      </div>
+      <div class="actions">
+        <label class="tts-toggle" title="Speak replies aloud (browser TTS)">
+          <input type="checkbox" id="tts" /> <span>🔊</span>
+        </label>
+        <button id="edit-companion" title="Edit persona">✎</button>
+        <button id="delete-companion" title="Delete companion">🗑</button>
+      </div>
+    </header>
+
+    <div id="messages" hidden></div>
+
+    <form id="composer" hidden>
+      <button type="button" id="mic" title="Voice input — coming in v2" disabled>🎙</button>
+      <textarea id="input" rows="1" placeholder="Say something…"></textarea>
+      <button type="submit" id="send">Send</button>
+    </form>
+  </main>
+
+  <dialog id="editor">
+    <form id="editor-form" method="dialog">
+      <h2 id="editor-title">New companion</h2>
+      <div class="row">
+        <label>Emoji <input name="emoji" maxlength="4" value="🤖" /></label>
+        <label>Colour <input name="color" type="color" value="#7c5cff" /></label>
+        <label class="grow">Name <input name="name" required maxlength="60" placeholder="Nova" /></label>
+      </div>
+      <label>Persona
+        <textarea name="persona" rows="7" required
+          placeholder="You are Nova, a warm and curious companion…"></textarea>
+      </label>
+      <div class="row presets" id="presets"></div>
+      <div class="row">
+        <label class="grow">Model <input name="model" placeholder="(default)" /></label>
+        <label class="check"><input type="checkbox" name="allowWebSearch" /> Allow web search</label>
+      </div>
+      <div class="row buttons">
+        <button type="button" id="editor-cancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
