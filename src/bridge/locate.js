@@ -7,12 +7,15 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 const PROBE_PATHS = () => [
+  join(homedir(), '.local', 'bin', 'claude'), // native installer (current default)
   join(homedir(), '.claude', 'local', 'claude'),
   join(homedir(), '.claude', 'local', 'bin', 'claude'),
+  join(homedir(), '.claude', 'bin', 'claude'),
   '/opt/homebrew/bin/claude',
   '/usr/local/bin/claude',
   '/usr/bin/claude',
   join(homedir(), '.npm-global', 'bin', 'claude'),
+  join(homedir(), '.bun', 'bin', 'claude'),
   join(homedir(), 'node_modules', '.bin', 'claude'),
 ];
 

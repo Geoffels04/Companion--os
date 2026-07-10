@@ -21,8 +21,10 @@ const WEB_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'web');
 const claude = locateClaude();
 if (!claude) {
   console.error(
-    'Claude Code binary not found. Install Claude Code (https://claude.com/claude-code)\n' +
-    'or set COMPANION_CLAUDE_BIN=/path/to/claude',
+    'Claude Code binary not found in the usual locations.\n' +
+    'Fix: start the server with your shell\'s own path to claude:\n\n' +
+    '  COMPANION_CLAUDE_BIN=$(which claude) node src/server.js\n\n' +
+    'Or install Claude Code: https://claude.com/claude-code',
   );
   process.exit(1);
 }
